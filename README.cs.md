@@ -55,7 +55,7 @@ Pro `compare` je potřeba druhé sklo, které si sami změříte. Postup měřen
 ## Co dál
 
 - Změřit sklo z doby před 1. světovou válkou a poválečné sklo, každé 2 hodiny, a stejně dlouho pozadí
-- Zopakovat měření přes tenký plech, aby se oddělil vliv tloušťky skla
+- Poměrem 63/93 keV (obě čáry má Th-234) ověřit vliv tloušťky skla; měřením přes 1 mm mědi ověřit čáru 93 keV
 - Meze pro rozhodování nastavit až podle více skel známého stáří
 - Potom případně samostatná aplikace
 

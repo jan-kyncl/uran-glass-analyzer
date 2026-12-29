@@ -55,7 +55,7 @@ uv run --with numpy --with matplotlib python tools/make_figures.py
 ## Next
 
 - Measure one glass from before World War I and one post-war glass, 2 hours each, with equally long background
-- Repeat through a thin metal sheet to separate the effect of glass thickness
+- Use the 63/93 keV ratio, both lines from Th-234, to check the effect of glass thickness; repeat through 1 mm of copper to check the 93 keV line
 - Set decision limits only after more glasses of known age
 - Then possibly a standalone app
 

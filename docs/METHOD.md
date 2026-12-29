@@ -15,7 +15,7 @@
 | Background, no glass | 2 h |
 | Glass of known age | 2 h |
 | Examined glass | 2 h |
-| Both glasses again through the same thin copper or aluminium sheet | 2 × 30 min |
+| Both glasses again through the same 1 mm copper sheet | 2 × 30 min |
 
 The detector only accumulates its spectrum, so every measurement is a difference of two readings. Do not reset the spectrum in between.
 
@@ -36,7 +36,8 @@ Another device needs its own energy correction: `--fix SLOPE OFFSET`; `--fix 1 0
 
 ## Known limits
 
-- Thick glass absorbs 93 keV more than 186 keV and shifts the ratio even for the same uranium. That is why the sheet test and similar thickness matter.
+- Thick glass absorbs 93 keV more than 186 keV and shifts the ratio even for the same uranium. Compare similar thicknesses and check 63/93 keV: both lines come from Th-234, so a different ratio means different absorption, not different uranium.
+- A metal sheet does **not** reveal glass thickness: it weakens a given line by the same factor for every glass. It checks the 93 keV line instead. Behind 1 mm of copper about 62 % of 93 keV and 86 % of 186 keV should remain (calculated from [NIST tables](https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z29.html), perpendicular beam). If 93 keV drops differently, its fitted base is wrong. Aluminium is too weak for this: 1 mm passes 95 %.
 - The base under the 93 keV line is curved; the stated error is statistical only.
 - The radium reference is only 54 seconds long and currently dominates part of the U-235 error. It should be measured longer.
 - Potassium-40 (1461 keV) may hint at potash glass, typical for Bohemia, but only qualitatively.
