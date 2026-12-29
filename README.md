@@ -65,4 +65,8 @@ uv run --with numpy --with matplotlib python tools/make_figures.py
 - Half-lives and gamma lines: [IAEA LiveChart](https://nds.iaea.org/relnsd/vcharthtml/VChartHTML.html)
 - Device protocol: [cdump/radiacode](https://github.com/cdump/radiacode) (MIT)
 
+## License
+
+[MIT](LICENSE), code, data and figures.
+
 Hobby project, not affiliated with Radiacode. It does not assess safety and is not an appraisal.

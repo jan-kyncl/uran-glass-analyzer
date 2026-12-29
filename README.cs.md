@@ -65,4 +65,8 @@ Pro `compare` je potřeba druhé sklo, které si sami změříte. Postup měřen
 - Poločasy a čáry gama: [IAEA LiveChart](https://nds.iaea.org/relnsd/vcharthtml/VChartHTML.html)
 - Protokol měřiče: [cdump/radiacode](https://github.com/cdump/radiacode) (MIT)
 
+## Licence
+
+[MIT](LICENSE), kód, data i grafy.
+
 Hobby projekt, nesouvisí s firmou Radiacode. Neposuzuje bezpečnost a není znaleckým posudkem.
