@@ -46,6 +46,8 @@ Každý verdikt padl dřív, než majitel stáří prozradil.
 
 Při výrobě se uran od radia odděluje. Radium dorůstá tak pomalu, že po sto letech ho je zpátky jen asi 0,002 %. Zřetelné radium tedy znamená, že uran nebyl úplně vyčištěný, což bylo běžné před válkou. Trochu ho ale může mít i nové sklo ze staré suroviny.
 
+**Chybějící radium ale mnoho neříká.** Neukazuje ho ani jedno ze zdejších starých skel. Marie Curie v [Nobelově přednášce z roku 1911](https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/lecture/) popisuje, že při výrobě uranových solí z jáchymovského smolince zůstávalo radium ve zbytku. Uran s malým množstvím radia tedy existoval dávno před válkou, přinejmenším odtud. Odkud je uran v těchto sklech, známé není.
+
 ## Proč je U-235 stopa
 
 ![Poměry píků U-235 a Pa-234m podle doby výroby](figures/study.cs.png)
@@ -78,10 +80,14 @@ Pro vlastní sklo nahraďte `data/glass-b`; sklo C slouží na stejném měřič
 
 ## Co dál
 
-- Změřit další skla známého stáří, hlavně poválečná z přírodního uranu a stará, ve kterých zbylo radium
-- Poměrem 63/93 keV (obě čáry má Th-234) ověřit vliv tloušťky skla; měřením přes 1 mm mědi ověřit čáru 93 keV
-- Meze pro rozhodování nastavit až podle více skel známého stáří
-- Potom případně samostatná aplikace
+- [ ] Upevnit měřič a skla na jedno označené místo, stejné pro všechna měření
+- [ ] Měřit s měděnou páskou: zapsat tloušťku a počet vrstev, stejně pro každé sklo i pro pozadí
+- [ ] Pozadí měřit stejně dlouho jako sklo, u slabých skel aspoň 90 minut a bez lidí poblíž; pak znovu ověřit draslík
+- [ ] Za těchto podmínek přeměřit skla B, C a D
+- [ ] Změřit další skla známého stáří, hlavně poválečná z přírodního uranu a stará, ve kterých zbylo radium
+- [ ] Poměrem 63/93 keV (obě čáry má Th-234) ověřit vliv tloušťky skla; měřením přes 1 mm mědi ověřit čáru 93 keV
+- [ ] Meze pro rozhodování nastavit až podle více skel známého stáří
+- [ ] Potom případně samostatná aplikace
 
 ## Zdroje
 

@@ -46,6 +46,8 @@ Each verdict was given before the owner revealed the age.
 
 Refining separates uranium from radium. Radium grows back so slowly that after a century only about 0.002 % is there. A clear radium signal therefore means the uranium was not fully purified, which was common before the war. New glass made from old raw material can show a little too.
 
+**Missing radium says little, though.** Neither old glass measured here shows any. In her [1911 Nobel lecture](https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/lecture/) Marie Curie describes that when uranium salts were made from Joachimsthal pitchblende, the radium stayed in the residue. Uranium low in radium was therefore available long before the war, at least from there. Where the uranium in these glasses came from is not known.
+
 ## Why U-235 is a clue
 
 ![U-235 to Pa-234m peak ratios by period of manufacture](figures/study.en.png)
@@ -78,10 +80,14 @@ For your own glass, replace `data/glass-b`; glass C serves as the natural-uraniu
 
 ## Next
 
-- Measure more glasses of known age, above all post-war glass made from natural uranium and old glass that still holds radium
-- Use the 63/93 keV ratio, both lines from Th-234, to check the effect of glass thickness; repeat through 1 mm of copper to check the 93 keV line
-- Set decision limits only after more glasses of known age
-- Then possibly a standalone app
+- [ ] Fix the detector and the glass in one marked place, the same for every measurement
+- [ ] Measure with copper tape: record its thickness and number of layers, the same for every glass and for background
+- [ ] Take background as long as the glass, at least 90 minutes for weak glass, with nobody near the detector; then recheck potassium
+- [ ] Re-measure glasses B, C and D under these conditions
+- [ ] Measure more glasses of known age, above all post-war glass made from natural uranium and old glass that still holds radium
+- [ ] Use the 63/93 keV ratio, both lines from Th-234, to check the effect of glass thickness; repeat through 1 mm of copper to check the 93 keV line
+- [ ] Set decision limits only after more glasses of known age
+- [ ] Then possibly a standalone app
 
 ## Sources
 
