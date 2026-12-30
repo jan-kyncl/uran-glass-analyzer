@@ -32,7 +32,7 @@ Jiný měřič potřebuje vlastní opravu energie: `--fix SKLON POSUN`; `--fix 1
 2. Na hladký podklad se proloží gaussovské čáry. Čára platí za nalezenou od 3 sigma.
 3. Radium: musí být nalezené obě čáry, 352 keV (Pb-214) i 609 keV (Bi-214).
 4. U-235: čára 186 keV bez podílu radia, odhadnutého z 352 keV a radiové reference.
-5. Porovná se poměr 186/93 dvou skel. Rozdíl program hlásí až nad 3 sigma.
+5. Porovnají se dvě skla: poměr 186/93 a síla 186 keV na jednotku spojitého pásma 385–1100 keV (Pa-234m), které tloušťka skla ovlivňuje méně. Rozdíl program hlásí až nad 3 sigma.
 
 ## Známá omezení
 

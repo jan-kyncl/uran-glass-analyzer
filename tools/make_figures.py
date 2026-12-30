@@ -49,6 +49,18 @@ def fingerprint():
     head(fig, tr('Two fingerprints: uranium and radium', 'Dva otisky: uran a radium'), tr('Old glass may carry both. Cleanly purified uranium shows only the upper one.', 'Staré sklo může nést oba. Dobře vyčištěný uran ukazuje jen ten horní.'))
     note(fig, tr(f'Measured 29–30 Dec 2026, background subtracted. Glass {gt/60:.0f} min, clock {rt:.0f} s, so the lower curve is noisier.', f'Měřeno 29.–30. 12. 2026, pozadí odečteno. Sklo {gt/60:.0f} min, hodiny {rt:.0f} s, proto je dolní křivka neklidnější.')); save(fig, 'fingerprint')
 
+def compare():
+    _, cc, ct = uga.measurement(D / 'glass-c'); z = (e >= 385) & (e < 1100); f = lambda c, t: c[z].sum() / t - bc[z].sum() / bt; k = f(cc, ct) / f(gc, gt)
+    b = np.concatenate([np.arange(24, 240, 6), np.arange(240, 401, 14)]); x = (b[1:] + b[:-1]) / 2; B = per(bc, bt, b)
+    fig, ax = plt.subplots(figsize=(11, 5.8)); fig.subplots_adjust(.075, .16, .97, .77); C, G = per(cc, ct, b) - B, (per(gc, gt, b) - B) * k
+    ax.fill_between(x, G, C, where=(x > 160) & (x < 218), color=RAD, alpha=.18, lw=0)
+    ax.plot(x, C, color=RAD, label=tr('glass C, 19th century', 'sklo C, 19. století')); ax.plot(x, G, color=GLASS, label=tr(f'glass B, post-war (scaled ×{k:.1f})', num(f'sklo B, poválečné (přepočteno ×{k:.1f})')))
+    ax.set_xlim(24, 400); ax.set_ylim(0, C.max() * 1.12); y = np.interp(186, x, C)
+    ax.annotate(tr('U-235, 186 keV:\nmuch weaker in the post-war glass', 'U-235, 186 keV:\nv poválečném skle mnohem slabší'), (186, y + .003), (200, C.max() * .5), size=12, arrowprops=dict(arrowstyle='-', color=SUB, lw=1))
+    ax.legend(loc='upper right'); dec(ax); ax.set_xlabel(tr('gamma energy (keV)', 'energie záření gama (keV)')); ax.set_ylabel(tr('pulses per second per keV', 'pulzy za sekundu na keV'))
+    head(fig, tr('One line tells the two glasses apart', 'Dvě skla rozliší jedna čára'), tr('Scaled to the same amount of uranium-238. The left part also differs because of glass thickness.', 'Přepočteno na stejné množství uranu 238. Levá část se liší i kvůli tloušťce skla.'))
+    note(fig, tr(f'Measured 30 Dec 2026, background subtracted. Glass C {ct/60:.0f} min, glass B {gt/60:.0f} min. Ages stated by the owner.', f'Měřeno 30. 12. 2026, pozadí odečteno. Sklo C {ct/60:.0f} min, sklo B {gt/60:.0f} min. Stáří uvedl majitel.')); save(fig, 'compare')
+
 def ingrowth():
     y = 365.25; l = {k: np.log(2) / h for k, h in dict(th4=24.157 / y, th0=75584, ra=1600).items()}      # IAEA half-lives, years
     t = np.logspace(np.log10(1 / y), 6, 900); th4 = 1 - np.exp(-l['th4'] * t); th0 = -np.expm1(-l['th0'] * t)
@@ -119,4 +131,4 @@ def info():
     tx(.7, .62, tr('Sources: Suzuki et al. 2005, doi.org/10.3327/taesj2002.4.1; IAEA LiveChart', 'Zdroje: Suzuki a kol. 2005, doi.org/10.3327/taesj2002.4.1; IAEA LiveChart') + '  ·  github.com/jan-kyncl/uran-glass-analyzer', 10, color=SUB); save(fig, 'infographic')
 
 for L in (0, 1):
-    for f in (info, spectrum, fingerprint, ingrowth, study, timing): f()
+    for f in (info, spectrum, compare, fingerprint, ingrowth, study, timing): f()

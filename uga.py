@@ -72,6 +72,16 @@ def lines(e, counts, t, bg=None):
     return out
 
 
+def share(first, second, bg, radium):
+    """U-235 share of the second glass relative to the first. U-238 is taken from 385-1100 keV, the continuum
+    of Pa-234m: glass hardly absorbs it and it does not depend on U-235. Valid only without radium."""
+    v = []
+    for e, c, t in (first, second):
+        z = (e >= 385) & (e < 1100); n, b = c[z].sum(), bg[0][z].sum()
+        v.append(ratio(report(lines(e, c, t, bg), radium)['u235'], (n / t - b / bg[1], (n / t ** 2 + b / bg[1] ** 2) ** .5)))
+    return ratio(v[1], v[0]) if all(v) else None
+
+
 def smooth(c, n=9):
     """Expected counts for the weights; raw counts would bias a least-squares fit low."""
     return np.maximum(np.convolve(np.pad(c, n // 2, 'edge'), np.ones(n) / n, 'valid'), 0.3)
@@ -98,11 +108,13 @@ T = {
     'en': dict(line='line', rate='net rate (cps)', yes='detected', no='not detected', u='U-235 at 186 keV without radium',
                r='U-235 / Th-234 (186/93)', ab='Th-234 63/93 (glass absorption)', radium='Radium found: old, incompletely purified uranium is likely (usually pre-war glass).',
                open='No significant radium. That alone does not prove post-war glass: measure longer and compare with a glass of known age.',
-               nou='No uranium line found.', cmp='difference of 186/93 ratios', same='not distinguishable', diff='different'),
+               nou='No uranium line found.', cmp='difference of 186/93 ratios', same='not distinguishable', diff='different',
+               share='U-235 share, second glass / first', hint='fully depleted / natural uranium would give about 0.28'),
     'cs': dict(line='čára', rate='čistá četnost (cps)', yes='nalezena', no='nenalezena', u='U-235 na 186 keV bez radia',
                r='U-235 / Th-234 (186/93)', ab='Th-234 63/93 (pohlcování ve skle)', radium='Radium nalezeno: nejspíš starší, neúplně čištěný uran (obvykle předválečné sklo).',
                open='Žádné průkazné radium. To samo poválečné sklo nedokazuje: měřte déle a porovnejte se sklem známého stáří.',
-               nou='Čára uranu nenalezena.', cmp='rozdíl poměrů 186/93', same='nerozlišitelné', diff='rozdílné'),
+               nou='Čára uranu nenalezena.', cmp='rozdíl poměrů 186/93', same='nerozlišitelné', diff='rozdílné',
+               share='podíl U-235, druhé sklo / první', hint='zcela ochuzený / přírodní uran by dal asi 0,28'),
 }
 
 
@@ -134,6 +146,9 @@ def main():
         if x and y:
             d, s = x[0] - y[0], (x[1] ** 2 + y[1] ** 2) ** .5
             print(f'\n{w["cmp"]}: {d:.3f} ± {s:.3f} ({abs(d) / s:.1f} σ) → {w["diff"] if abs(d) > SIGMA * s else w["same"]}')
+        if all(r['verdict'] == 'open' and r['uranium'] for _, r in res.values()):
+            q = share(*(measurement(n, a.fix) for n in a.names), (bc, bt), rad)
+            if q: print(f'{w["share"]}: {q[0]:.2f} ± {q[1]:.2f}  ({w["hint"]})')
 
 
 if __name__ == '__main__': main()

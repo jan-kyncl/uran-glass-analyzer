@@ -4,7 +4,7 @@
 
 Can a pocket gamma spectrometer tell whether a piece of uranium glass was made before or after the war? This project measures uranium glass with a [Radiacode RC-102](https://radiacode.com/docs/en/devices/technical-specification) and looks for two clues: leftover radium and the share of uranium-235.
 
-> **Status: 30 December 2026.** The first blind test succeeded: one glass was correctly judged post-war. One success out of two possible answers can still be luck, so the method is **promising but not proven**.
+> **Status: 30 December 2026.** Two blind tests, two correct answers: one post-war and one 19th-century glass. Two glasses are far too few for proof, so treat the method as **promising but not proven**.
 
 ![Infographic: how uranium glass is measured and what radium and U-235 say about its age](figures/infographic.en.png)
 
@@ -16,17 +16,25 @@ Uranium shows clearly after a few minutes. In this glass the radium lines are mi
 
 ![Spectra of uranium glass and radium paint](figures/fingerprint.en.png)
 
-## First blind test
+## Blind tests
 
-The verdict was given before the owner revealed the age: **post-war, depleted uranium, 80–85 % confident** (a judgement, not a calculated probability). The owner confirmed post-war glass; the exact year and maker are not recorded, and depleted uranium itself has not been confirmed independently.
+Each verdict was given before the owner revealed the age.
 
-| Clue | Measured (28 min glass, 34 min background) | Expected for natural uranium |
+| | Glass B | Glass C |
 |---|---|---|
-| 186 keV (U-235) | 0.21 ± 0.08 cps; 0.07 to 0.51 depending on the fitted base | about 1.2 cps or more (estimate) |
-| 352 keV (radium) | 0.01 ± 0.04 cps | not applicable: visible if radium was left behind |
-| 609 keV (radium) | 0.03 ± 0.02 cps | same |
+| Verdict | post-war, depleted uranium (80–85 % confident) | pre-war, natural uranium (65–70 % confident) |
+| Owner's answer | **post-war** | **19th century** |
+| 186 keV (U-235) | 0.21 ± 0.08 cps | 1.88 ± 0.10 cps |
+| 352 keV (radium) | 0.01 ± 0.04 cps | −0.01 ± 0.05 cps |
+| Measuring time | 28 min | 32 min |
 
-The estimate combines IAEA line intensities with NIST absorption data for 1 cm of CsI and is not calibrated on a glass of known age. The program itself therefore still answers “undecided”.
+![Spectra of glass B and glass C scaled to the same uranium-238](figures/compare.en.png)
+
+- **U-235 decided.** Per unit of uranium-238, glass B has 0.23 ± 0.10 of the U-235 signal of glass C. Depleted against natural uranium would give 0.28.
+- **Radium did not help.** The 19th-century glass shows none, so missing radium does not mean post-war glass.
+- **Limits of the test.** Confidence figures are judgements. For glass C it was known that the owner has a pre-war piece, so only the uranium type was judged fully blind. Depleted uranium was not confirmed independently, and different glass thickness also shifts the lines.
+
+`uga.py analyze` still answers “undecided” for both; use `compare` with a glass of known age.
 
 ## Why radium is a clue
 
@@ -50,12 +58,12 @@ You need [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv run --with numpy python uga.py analyze data/glass-b
-uv run --with numpy python uga.py compare data/glass-b data/other-glass
+uv run --with numpy python uga.py compare data/glass-c data/glass-b
 uv run --with numpy python tests/test_uga.py
 uv run --with numpy --with matplotlib python tools/make_figures.py
 ```
 
-`compare` needs a second glass you measured yourself. Steps for measuring: [docs/METHOD.md](docs/METHOD.md).
+For your own glass, replace `data/glass-b`; glass C serves as the natural-uranium reference on the same detector. Steps for measuring: [docs/METHOD.md](docs/METHOD.md).
 
 | Path | Contents |
 |---|---|
@@ -66,7 +74,7 @@ uv run --with numpy --with matplotlib python tools/make_figures.py
 
 ## Next
 
-- Measure a glass from before World War I in the same way; a method that has only seen post-war glass proves little
+- Measure more glasses of known age, above all post-war glass made from natural uranium and old glass that still holds radium
 - Use the 63/93 keV ratio, both lines from Th-234, to check the effect of glass thickness; repeat through 1 mm of copper to check the 93 keV line
 - Set decision limits only after more glasses of known age
 - Then possibly a standalone app

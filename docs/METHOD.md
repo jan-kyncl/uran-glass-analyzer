@@ -32,7 +32,7 @@ Another device needs its own energy correction: `--fix SLOPE OFFSET`; `--fix 1 0
 2. Fit Gaussian lines on a smooth base. A line counts as detected from 3 sigma.
 3. Radium: both 352 keV (Pb-214) and 609 keV (Bi-214) must be detected.
 4. U-235: the 186 keV line minus the part belonging to radium, estimated from 352 keV and the radium reference.
-5. Compare the ratio 186/93 of two glasses. The program reports a difference only above 3 sigma.
+5. Compare two glasses: the ratio 186/93, and 186 keV per unit of the 385–1100 keV continuum (Pa-234m), which glass thickness affects less. The program reports a difference only above 3 sigma.
 
 ## Known limits
 

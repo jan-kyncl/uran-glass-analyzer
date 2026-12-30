@@ -28,4 +28,7 @@ u = np.array([uga.report(r, rad)['u235'][0] for r in R]); check(abs(u.mean() - 0
 v = lambda rr: np.mean([uga.report(r, rad)['verdict'] == 'radium' for r in rr])
 check(v(R) > 0.95, 'glass with radium recognised'); f = v(runs(U, 3600)); check(f < 0.02, f'glass without radium: false alarms {f:.1%}')
 g = uga.report(uga.lines(*uga.measurement(D / 'glass-a'), (bc, bt)), uga.lines(*uga.measurement(D / 'radium'), (bc, bt)))
-check(g['uranium'], 'measured glass A: uranium found'); print('FAILED' if bad else 'ALL OK'); sys.exit(bad > 0)
+check(g['uranium'], 'measured glass A: uranium found'); 
+m = lambda n: uga.measurement(D / n); q = uga.share(m('glass-c'), m('glass-b'), (bc, bt), uga.lines(*m('radium'), (bc, bt)))
+check(0.1 < q[0] < 0.4, f'U-235 share of post-war glass B against 19th-century glass C: {q[0]:.2f} ± {q[1]:.2f}')
+print('FAILED' if bad else 'ALL OK'); sys.exit(bad > 0)

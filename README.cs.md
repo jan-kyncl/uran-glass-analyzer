@@ -4,7 +4,7 @@
 
 Pozná kapesní gama spektrometr, jestli uranové sklo vzniklo před válkou, nebo po ní? Projekt měří uranové sklo měřičem [Radiacode RC-102](https://radiacode.com/docs/en/devices/technical-specification) a hledá dvě stopy: zbytek radia a podíl uranu 235.
 
-> **Stav: 30. prosince 2026.** První test naslepo vyšel: jedno sklo bylo správně určené jako poválečné. Jeden úspěch ze dvou možných odpovědí může být i náhoda, takže metoda je **nadějná, ale neověřená**.
+> **Stav: 30. prosince 2026.** Dva testy naslepo, dvě správné odpovědi: jedno sklo poválečné a jedno z 19. století. Dvě skla jsou na důkaz příliš málo, berte metodu jako **nadějnou, ale neověřenou**.
 
 ![Infografika: jak se uranové sklo měří a co radium a U-235 říkají o jeho stáří](figures/infographic.cs.png)
 
@@ -16,17 +16,25 @@ Uran je zřetelný po pár minutách. Čáry radia u tohoto skla chybějí.
 
 ![Spektra uranového skla a radiové barvy](figures/fingerprint.cs.png)
 
-## První test naslepo
+## Testy naslepo
 
-Verdikt padl dřív, než majitel stáří prozradil: **poválečné, ochuzený uran, jistota 80–85 %** (úsudek, ne vypočtená pravděpodobnost). Majitel potvrdil poválečné sklo; přesný rok ani výrobce zapsané nejsou a samotný ochuzený uran nezávisle ověřený není.
+Každý verdikt padl dřív, než majitel stáří prozradil.
 
-| Stopa | Naměřeno (28 min sklo, 34 min pozadí) | Čekalo by se u přírodního uranu |
+| | Sklo B | Sklo C |
 |---|---|---|
-| 186 keV (U-235) | 0,21 ± 0,08 cps; podle volby podkladu 0,07 až 0,51 | asi 1,2 cps a víc (odhad) |
-| 352 keV (radium) | 0,01 ± 0,04 cps | netýká se: je vidět, když radium v uranu zbylo |
-| 609 keV (radium) | 0,03 ± 0,02 cps | totéž |
+| Verdikt | poválečné, ochuzený uran (jistota 80–85 %) | předválečné, přírodní uran (jistota 65–70 %) |
+| Odpověď majitele | **poválečné** | **19. století** |
+| 186 keV (U-235) | 0,21 ± 0,08 cps | 1,88 ± 0,10 cps |
+| 352 keV (radium) | 0,01 ± 0,04 cps | −0,01 ± 0,05 cps |
+| Doba měření | 28 min | 32 min |
 
-Odhad spojuje intenzity čar z IAEA s pohlcováním v 1 cm CsI podle NIST a není ověřený na skle známého stáří. Program sám proto zatím odpovídá „nejde rozhodnout“.
+![Spektra skla B a skla C přepočtená na stejný uran 238](figures/compare.cs.png)
+
+- **Rozhodl U-235.** Na stejné množství uranu 238 má sklo B jen 0,23 ± 0,10 signálu U-235 proti sklu C. Ochuzený uran proti přírodnímu by dal 0,28.
+- **Radium nepomohlo.** Sklo z 19. století žádné neukazuje, takže chybějící radium neznamená poválečné sklo.
+- **Omezení testu.** Jistoty jsou úsudek. U skla C bylo známo, že majitel předválečný kus má, takže úplně naslepo byl určen jen druh uranu. Ochuzený uran nezávisle ověřený není a čáry posouvá i různá tloušťka skla.
+
+`uga.py analyze` u obou zatím odpovídá „nejde rozhodnout“; použijte `compare` se sklem známého stáří.
 
 ## Proč je radium stopa
 
@@ -50,12 +58,12 @@ Potřebujete [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv run --with numpy python uga.py analyze data/glass-b --lang cs
-uv run --with numpy python uga.py compare data/glass-b data/jine-sklo --lang cs
+uv run --with numpy python uga.py compare data/glass-c data/glass-b --lang cs
 uv run --with numpy python tests/test_uga.py
 uv run --with numpy --with matplotlib python tools/make_figures.py
 ```
 
-Pro `compare` je potřeba druhé sklo, které si sami změříte. Postup měření: [docs/METHOD.cs.md](docs/METHOD.cs.md).
+Pro vlastní sklo nahraďte `data/glass-b`; sklo C slouží na stejném měřiči jako vzor přírodního uranu. Postup měření: [docs/METHOD.cs.md](docs/METHOD.cs.md).
 
 | Cesta | Obsah |
 |---|---|
@@ -66,7 +74,7 @@ Pro `compare` je potřeba druhé sklo, které si sami změříte. Postup měřen
 
 ## Co dál
 
-- Stejně změřit sklo z doby před 1. světovou válkou; metoda vyzkoušená jen na poválečném skle toho moc nedokazuje
+- Změřit další skla známého stáří, hlavně poválečná z přírodního uranu a stará, ve kterých zbylo radium
 - Poměrem 63/93 keV (obě čáry má Th-234) ověřit vliv tloušťky skla; měřením přes 1 mm mědi ověřit čáru 93 keV
 - Meze pro rozhodování nastavit až podle více skel známého stáří
 - Potom případně samostatná aplikace
