@@ -16,6 +16,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIX = (1.06295, -0.314)
 RES = 0.098                         # FWHM/E at 661.7 keV, measured on the same device
 LINES = {                           # name: (fit window keV, lines fitted together, background order)
+    'Th-234 63':  ((48, 135), (63.3, 93.0), 2),
     'Th-234 93':  ((48, 135), (63.3, 93.0), 2),
     'U-235 186':  ((150, 440), (186.0, 242.0, 295.2, 351.9), 3),
     'Pb-214 352': ((150, 440), (186.0, 242.0, 295.2, 351.9), 3),
@@ -89,16 +90,17 @@ def report(l, radium):
     seen = lambda v: v[0] > SIGMA * v[1]
     both = seen(ra) and seen(l['Bi-214 609'])
     return {'lines': l, 'u235': u235, 'ratio': ratio(u235, l['Th-234 93']) if seen(l['Th-234 93']) else None,
+            'absorption': ratio(l['Th-234 63'], l['Th-234 93']) if seen(l['Th-234 93']) else None,
             'uranium': seen(l['Th-234 93']), 'potassium': seen(l['K-40 1461']), 'verdict': 'radium' if both else 'open'}
 
 
 T = {
     'en': dict(line='line', rate='net rate (cps)', yes='detected', no='not detected', u='U-235 at 186 keV without radium',
-               r='U-235 / Th-234 (186/93)', radium='Radium found: old, incompletely purified uranium is likely (usually pre-war glass).',
+               r='U-235 / Th-234 (186/93)', ab='Th-234 63/93 (glass absorption)', radium='Radium found: old, incompletely purified uranium is likely (usually pre-war glass).',
                open='No significant radium. That alone does not prove post-war glass: measure longer and compare with a glass of known age.',
                nou='No uranium line found.', cmp='difference of 186/93 ratios', same='not distinguishable', diff='different'),
     'cs': dict(line='čára', rate='čistá četnost (cps)', yes='nalezena', no='nenalezena', u='U-235 na 186 keV bez radia',
-               r='U-235 / Th-234 (186/93)', radium='Radium nalezeno: nejspíš starší, neúplně čištěný uran (obvykle předválečné sklo).',
+               r='U-235 / Th-234 (186/93)', ab='Th-234 63/93 (pohlcování ve skle)', radium='Radium nalezeno: nejspíš starší, neúplně čištěný uran (obvykle předválečné sklo).',
                open='Žádné průkazné radium. To samo poválečné sklo nedokazuje: měřte déle a porovnejte se sklem známého stáří.',
                nou='Čára uranu nenalezena.', cmp='rozdíl poměrů 186/93', same='nerozlišitelné', diff='rozdílné'),
 }
@@ -109,6 +111,7 @@ def show(name, t, r, w):
     for n, v in r['lines'].items(): print(f'{n:<14}{v[0]:>12.3f} ± {v[1]:.3f}   {w["yes"] if v[0] > SIGMA * v[1] else w["no"]}')
     print(f'{w["u"]}: {r["u235"][0]:.3f} ± {r["u235"][1]:.3f} cps')
     if r['ratio']: print(f'{w["r"]}: {r["ratio"][0]:.3f} ± {r["ratio"][1]:.3f}')
+    if r['absorption']: print(f'{w["ab"]}: {r["absorption"][0]:.3f} ± {r["absorption"][1]:.3f}')
     print('→ ' + (w[r['verdict']] if r['uranium'] else w['nou']))
 
 

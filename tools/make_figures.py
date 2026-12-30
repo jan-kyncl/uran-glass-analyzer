@@ -9,7 +9,7 @@ INK, SUB, GRID, GLASS, RAD, BG, SOFT = '#191919', '#666666', '#e6e6e6', '#00b894
 plt.rcParams.update({'font.family': ['Helvetica Neue', 'Arial', 'DejaVu Sans'], 'font.size': 12, 'text.color': INK, 'axes.edgecolor': '#c4c4c4', 'axes.labelcolor': SUB,
                      'xtick.color': SUB, 'ytick.color': SUB, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': 1,
                      'axes.axisbelow': True, 'lines.linewidth': 2, 'lines.solid_capstyle': 'round', 'savefig.dpi': 170, 'legend.frameon': False})
-D = R / 'data'; e, gc, gt = uga.measurement(D / 'glass-a'); _, bc, bt = uga.measurement(D / 'background'); _, rc, rt = uga.measurement(D / 'radium')
+D = R / 'data'; e, gc, gt = uga.measurement(D / 'glass-b'); _, bc, bt = uga.measurement(D / 'background'); _, rc, rt = uga.measurement(D / 'radium')
 L = 0
 def tr(en, cs): return (en, cs)[L]
 def num(s): return s.replace('.', ',') if L else s
@@ -27,7 +27,7 @@ def spectrum():
     fig, ax = plt.subplots(figsize=(11, 5.8)); fig.subplots_adjust(.075, .16, .97, .77)
     b = np.concatenate([np.arange(20, 240, 6), np.arange(240, 801, 14)]); x = (b[1:] + b[:-1]) / 2
     G, B = per(gc, gt, b), per(bc, bt, b)
-    ax.fill_between(x, B, G, where=G > B, color=GLASS, alpha=.12, lw=0); ax.plot(x, G, color=GLASS, label=tr('uranium glass A', 'uranové sklo A')); ax.plot(x, B, color=BG, label=tr('background, no sample', 'pozadí bez vzorku'))
+    ax.fill_between(x, B, G, where=G > B, color=GLASS, alpha=.12, lw=0); ax.plot(x, G, color=GLASS, label=tr('uranium glass B (post-war)', 'uranové sklo B (poválečné)')); ax.plot(x, B, color=BG, label=tr('background, no sample', 'pozadí bez vzorku'))
     top = G.max(); ax.set_ylim(0, top * 1.28); ax.set_xlim(20, 800)
     for c, n in ((63.3, 'Th-234\n63 keV'), (92.6, 'Th-234\n93 keV'), (185.7, 'U-235\n186 keV')):
         y = np.interp(c, x, G); ax.annotate(n, (c, y + top * .02), (c + (-13 if c < 70 else 13 if c < 100 else 0), max(y, top * .28) + top * .11), ha='center', size=11, arrowprops=dict(arrowstyle='-', color=SUB, lw=1))
@@ -35,19 +35,19 @@ def spectrum():
     ax.text(352, top * .5, tr('radium would\nshow here\n352 keV', 'tady by bylo\nvidět radium\n352 keV'), ha='center', size=11); ax.text(609, top * .5, tr('and here\n609 keV', 'a tady\n609 keV'), ha='center', size=11)
     ax.set_xlabel(tr('gamma energy (keV)', 'energie záření gama (keV)')); ax.set_ylabel(tr('pulses per second per keV', 'pulzy za sekundu na keV')); ax.legend(loc='upper right'); dec(ax)
     head(fig, tr('A pocket detector does see the uranium', 'Kapesní měřič uran ve skle opravdu vidí'), tr('Uranium glass lying directly on a Radiacode RC-102', 'Uranové sklo položené přímo na měřiči Radiacode RC-102'))
-    note(fig, tr(f'Measured 29 Dec 2026. Glass {gt/60:.0f} min, background {bt/60:.0f} min. Energies corrected with a Cs-137 source.', f'Měřeno 29. 12. 2026. Sklo {gt/60:.0f} min, pozadí {bt/60:.0f} min. Energie opravena podle zdroje Cs-137.')); save(fig, 'spectrum')
+    note(fig, tr(f'Measured 30 Dec 2026. Glass {gt/60:.0f} min, background {bt/60:.0f} min. Energies corrected with a Cs-137 source.', f'Měřeno 30. 12. 2026. Sklo {gt/60:.0f} min, pozadí {bt/60:.0f} min. Energie opravena podle zdroje Cs-137.')); save(fig, 'spectrum')
 
 def fingerprint():
     fig, axs = plt.subplots(2, 1, figsize=(11, 7), sharex=True); fig.subplots_adjust(.075, .13, .97, .80, hspace=.32)
     b = np.concatenate([np.arange(20, 240, 8), np.arange(240, 721, 16)]); x = (b[1:] + b[:-1]) / 2
-    for ax, c, t, col, n, ls in ((axs[0], gc, gt, GLASS, tr('Uranium glass A: mostly uranium itself', 'Uranové sklo A: hlavně samotný uran'), ((92.6, 'Th-234'), (185.7, 'U-235'))),
+    for ax, c, t, col, n, ls in ((axs[0], gc, gt, GLASS, tr('Uranium glass B (post-war): mostly uranium itself', 'Uranové sklo B (poválečné): hlavně samotný uran'), ((92.6, 'Th-234'), (185.7, 'U-235'))),
                                  (axs[1], rc, rt, RAD, tr('Radium paint on an old clock: radium and its products', 'Radiová barva na starých hodinách: radium a jeho produkty'), ((186.2, 'Ra-226'), (242, 'Pb-214'), (295.2, 'Pb-214'), (351.9, 'Pb-214'), (609.3, 'Bi-214')))):
         y = per(c, t, b) - per(bc, bt, b); y = np.maximum(y, 0) / y.max() * 100; ax.fill_between(x, y, color=col, alpha=.12, lw=0); ax.plot(x, y, color=col)
         ax.set_ylim(0, 135); ax.set_yticks([0, 50, 100]); ax.set_title(n, loc='left', size=12.5, weight='bold')
         for E, m in ls: h = np.interp(E, x, y); ax.plot([E, E], [h + 3, h + 13], color=SUB, lw=1); ax.text(E, h + 15, f'{m}\n{E:.0f}', ha='center', size=10)
     axs[1].set_xlim(20, 720); axs[1].set_xlabel(tr('gamma energy (keV)', 'energie záření gama (keV)')); fig.text(.018, .47, tr('% of the highest point', '% nejvyššího bodu'), rotation=90, va='center', color=SUB)
     head(fig, tr('Two fingerprints: uranium and radium', 'Dva otisky: uran a radium'), tr('Old glass may carry both. Cleanly purified uranium shows only the upper one.', 'Staré sklo může nést oba. Dobře vyčištěný uran ukazuje jen ten horní.'))
-    note(fig, tr(f'Measured 29 Dec 2026, background subtracted. Glass {gt/60:.0f} min, clock {rt:.0f} s, so the lower curve is noisier.', f'Měřeno 29. 12. 2026, pozadí odečteno. Sklo {gt/60:.0f} min, hodiny {rt:.0f} s, proto je dolní křivka neklidnější.')); save(fig, 'fingerprint')
+    note(fig, tr(f'Measured 29–30 Dec 2026, background subtracted. Glass {gt/60:.0f} min, clock {rt:.0f} s, so the lower curve is noisier.', f'Měřeno 29.–30. 12. 2026, pozadí odečteno. Sklo {gt/60:.0f} min, hodiny {rt:.0f} s, proto je dolní křivka neklidnější.')); save(fig, 'fingerprint')
 
 def ingrowth():
     y = 365.25; l = {k: np.log(2) / h for k, h in dict(th4=24.157 / y, th0=75584, ra=1600).items()}      # IAEA half-lives, years
@@ -88,7 +88,7 @@ def timing():
     ax.set_xscale('log'); ax.set_xticks([1 / 12, .25, .5, 1, 2, 4, 8, 12], ['5 min', '15 min', '30 min', '1 h', '2 h', '4 h', '8 h', '12 h']); ax.minorticks_off(); ax.set_ylim(0, .65); ax.legend(loc='upper right'); dec(ax)
     ax.set_ylabel(tr('weakest detectable line (cps)', 'nejslabší zjistitelná čára (cps)')); ax.set_xlabel(tr('time on the glass, and the same again for background', 'doba na skle a stejně dlouho pozadí'))
     head(fig, tr('Measuring longer helps the most', 'Nejvíc pomůže měřit déle'), tr('Four times longer halves the error. No filter or AI model replaces that.', 'Čtyřikrát delší měření zmenší chybu na polovinu. Filtr ani model AI to nenahradí.'))
-    note(fig, tr('Estimate from the measured spectrum of glass A, 3-sigma limit, statistical error only.', 'Odhad z naměřeného spektra skla A, mez 3 sigma, jen statistická chyba.')); save(fig, 'timing')
+    note(fig, tr('Estimate from the measured spectrum of glass B, 3-sigma limit, statistical error only.', 'Odhad z naměřeného spektra skla B, mez 3 sigma, jen statistická chyba.')); save(fig, 'timing')
 
 def info():
     W, H = 12, 15.2; fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')

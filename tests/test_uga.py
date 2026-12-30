@@ -17,7 +17,7 @@ def runs(rows, t, n=150):
 
 check(all(len(uga.load(p)[2]) == 1024 for p in D.glob('*.bin')), 'all data files decode to 1024 channels')
 U = [(63.3, 1.5), (93, 3.7), (186, 0.6)]; RA = [(186, 0.4), (242, 0.3), (295.2, 0.6), (351.9, 1.0), (609.3, 0.6)]
-truth = {'Th-234 93': 3.7, 'U-235 186': 1.0, 'Pb-214 352': 1.0, 'Bi-214 609': 0.6, 'K-40 1461': 0.2}
+truth = {'Th-234 63': 1.5, 'Th-234 93': 3.7, 'U-235 186': 1.0, 'Pb-214 352': 1.0, 'Bi-214 609': 0.6, 'K-40 1461': 0.2}
 R = runs(U + RA + [(1460.8, 0.2)], 3600)
 for n, v in truth.items():
     x = np.array([r[n][0] for r in R]); s = np.mean([r[n][1] for r in R])
