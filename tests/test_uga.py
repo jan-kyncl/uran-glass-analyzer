@@ -31,4 +31,5 @@ g = uga.report(uga.lines(*uga.measurement(D / 'glass-a'), (bc, bt)), uga.lines(*
 check(g['uranium'], 'measured glass A: uranium found'); 
 m = lambda n: uga.measurement(D / n); q = uga.share(m('glass-c'), m('glass-b'), (bc, bt), uga.lines(*m('radium'), (bc, bt)))
 check(0.1 < q[0] < 0.4, f'U-235 share of post-war glass B against 19th-century glass C: {q[0]:.2f} ± {q[1]:.2f}')
+q = uga.share(m('glass-c'), m('glass-d'), (bc, bt), uga.lines(*m('radium'), (bc, bt))); check(0.6 < q[0] < 1.4, f'U-235 share of old glass D against old glass C: {q[0]:.2f} ± {q[1]:.2f}')
 print('FAILED' if bad else 'ALL OK'); sys.exit(bad > 0)

@@ -4,7 +4,7 @@
 
 Can a pocket gamma spectrometer tell whether a piece of uranium glass was made before or after the war? This project measures uranium glass with a [Radiacode RC-102](https://radiacode.com/docs/en/devices/technical-specification) and looks for two clues: leftover radium and the share of uranium-235.
 
-> **Status: 30 December 2026.** Two blind tests, two correct answers: one post-war and one 19th-century glass. Two glasses are far too few for proof, so treat the method as **promising but not proven**.
+> **Status: 30 December 2026.** Three blind tests, three correct answers: one post-war glass and two old ones. Three glasses are still too few for proof, so treat the method as **promising but not proven**.
 
 ![Infographic: how uranium glass is measured and what radium and U-235 say about its age](figures/infographic.en.png)
 
@@ -20,21 +20,25 @@ Uranium shows clearly after a few minutes. In this glass the radium lines are mi
 
 Each verdict was given before the owner revealed the age.
 
-| | Glass B | Glass C |
-|---|---|---|
-| Verdict | post-war, depleted uranium (80–85 % confident) | pre-war, natural uranium (65–70 % confident) |
-| Owner's answer | **post-war** | **19th century** |
-| 186 keV (U-235) | 0.21 ± 0.08 cps | 1.88 ± 0.10 cps |
-| 352 keV (radium) | 0.01 ± 0.04 cps | −0.01 ± 0.05 cps |
-| Measuring time | 28 min | 32 min |
+| | Glass B | Glass C | Glass D |
+|---|---|---|---|
+| Verdict | post-war, depleted uranium (80–85 % confident) | pre-war, natural uranium (65–70 % confident) | pre-war, natural uranium (70 %), probably Bohemian potash glass (55–60 %) |
+| Owner's answer | **post-war** | **19th century** | **Bohemian apothecary vase, turn of the 19th and 20th century**, pale yellow-green |
+| 186 keV (U-235) | 0.21 ± 0.08 cps | 1.88 ± 0.10 cps | 0.25 ± 0.05 cps |
+| 352 keV (radium) | 0.01 ± 0.04 cps | −0.01 ± 0.05 cps | −0.04 ± 0.03 cps |
+| 1461 keV (potassium) | 0.000 ± 0.005 cps | −0.001 ± 0.005 cps | 0.012 ± 0.004 cps |
+| Measuring time | 28 min | 32 min | 91 min |
+
+![U-235 share and potassium of the three glasses](figures/results.en.png)
 
 ![Spectra of glass B and glass C scaled to the same uranium-238](figures/compare.en.png)
 
-- **U-235 decided.** Per unit of uranium-238, glass B has 0.23 ± 0.10 of the U-235 signal of glass C. Depleted against natural uranium would give 0.28.
-- **Radium did not help.** The 19th-century glass shows none, so missing radium does not mean post-war glass.
-- **Limits of the test.** Confidence figures are judgements. For glass C it was known that the owner has a pre-war piece, so only the uranium type was judged fully blind. Depleted uranium was not confirmed independently, and different glass thickness also shifts the lines.
+- **U-235 decided.** Per unit of uranium-238, glass B has 0.23 ± 0.10 of the U-235 signal of glass C. Depleted against natural uranium would give 0.28. Glass D has 0.96 ± 0.21, like natural uranium.
+- **Potassium is only a hint.** Glass D shows an excess at 1461 keV of about 3 sigma, and the owner confirmed Bohemian origin. It is not proof: the background was much shorter than the glass measurement, counts are also slightly raised above 1700 keV where potassium cannot contribute, and a person near the detector adds potassium too.
+- **Radium did not help.** Neither old glass shows any, so missing radium does not mean post-war glass.
+- **Limits of the test.** Confidence figures are judgements. For glasses C and D it was known that the owner has a pre-war piece, so only the uranium type and potassium were judged fully blind. Glass D contains about one sixth of the uranium of glass C; its U-235 share moves between 0.3 and 0.9 with the choice of fitted base. Depleted uranium was not confirmed independently, and different glass thickness also shifts the lines.
 
-`uga.py analyze` still answers “undecided” for both; use `compare` with a glass of known age.
+`uga.py analyze` still answers “undecided” for all three; use `compare` with a glass of known age.
 
 ## Why radium is a clue
 

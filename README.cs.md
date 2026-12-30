@@ -4,7 +4,7 @@
 
 Pozná kapesní gama spektrometr, jestli uranové sklo vzniklo před válkou, nebo po ní? Projekt měří uranové sklo měřičem [Radiacode RC-102](https://radiacode.com/docs/en/devices/technical-specification) a hledá dvě stopy: zbytek radia a podíl uranu 235.
 
-> **Stav: 30. prosince 2026.** Dva testy naslepo, dvě správné odpovědi: jedno sklo poválečné a jedno z 19. století. Dvě skla jsou na důkaz příliš málo, berte metodu jako **nadějnou, ale neověřenou**.
+> **Stav: 30. prosince 2026.** Tři testy naslepo, tři správné odpovědi: jedno sklo poválečné a dvě stará. Tři skla jsou na důkaz pořád málo, berte metodu jako **nadějnou, ale neověřenou**.
 
 ![Infografika: jak se uranové sklo měří a co radium a U-235 říkají o jeho stáří](figures/infographic.cs.png)
 
@@ -20,21 +20,25 @@ Uran je zřetelný po pár minutách. Čáry radia u tohoto skla chybějí.
 
 Každý verdikt padl dřív, než majitel stáří prozradil.
 
-| | Sklo B | Sklo C |
-|---|---|---|
-| Verdikt | poválečné, ochuzený uran (jistota 80–85 %) | předválečné, přírodní uran (jistota 65–70 %) |
-| Odpověď majitele | **poválečné** | **19. století** |
-| 186 keV (U-235) | 0,21 ± 0,08 cps | 1,88 ± 0,10 cps |
-| 352 keV (radium) | 0,01 ± 0,04 cps | −0,01 ± 0,05 cps |
-| Doba měření | 28 min | 32 min |
+| | Sklo B | Sklo C | Sklo D |
+|---|---|---|---|
+| Verdikt | poválečné, ochuzený uran (jistota 80–85 %) | předválečné, přírodní uran (jistota 65–70 %) | předválečné, přírodní uran (70 %), nejspíš české draselné (55–60 %) |
+| Odpověď majitele | **poválečné** | **19. století** | **česká lékárenská váza, přelom 19. a 20. století**, slabě žlutozelená |
+| 186 keV (U-235) | 0,21 ± 0,08 cps | 1,88 ± 0,10 cps | 0,25 ± 0,05 cps |
+| 352 keV (radium) | 0,01 ± 0,04 cps | −0,01 ± 0,05 cps | −0,04 ± 0,03 cps |
+| 1461 keV (draslík) | 0,000 ± 0,005 cps | −0,001 ± 0,005 cps | 0,012 ± 0,004 cps |
+| Doba měření | 28 min | 32 min | 91 min |
+
+![Podíl U-235 a draslík ve třech sklech](figures/results.cs.png)
 
 ![Spektra skla B a skla C přepočtená na stejný uran 238](figures/compare.cs.png)
 
-- **Rozhodl U-235.** Na stejné množství uranu 238 má sklo B jen 0,23 ± 0,10 signálu U-235 proti sklu C. Ochuzený uran proti přírodnímu by dal 0,28.
-- **Radium nepomohlo.** Sklo z 19. století žádné neukazuje, takže chybějící radium neznamená poválečné sklo.
-- **Omezení testu.** Jistoty jsou úsudek. U skla C bylo známo, že majitel předválečný kus má, takže úplně naslepo byl určen jen druh uranu. Ochuzený uran nezávisle ověřený není a čáry posouvá i různá tloušťka skla.
+- **Rozhodl U-235.** Na stejné množství uranu 238 má sklo B jen 0,23 ± 0,10 signálu U-235 proti sklu C. Ochuzený uran proti přírodnímu by dal 0,28. Sklo D má 0,96 ± 0,21, tedy jako přírodní uran.
+- **Draslík je jen náznak.** Sklo D má na 1461 keV přebytek asi 3 sigma a majitel český původ potvrdil. Důkaz to není: pozadí bylo mnohem kratší než měření skla, mírně zvýšené jsou i pulzy nad 1700 keV, kam draslík nepřispívá, a draslík přidává i člověk poblíž měřiče.
+- **Radium nepomohlo.** Neukazuje ho ani jedno staré sklo, takže chybějící radium neznamená poválečné sklo.
+- **Omezení testu.** Jistoty jsou úsudek. U skel C a D bylo známo, že majitel předválečný kus má, takže úplně naslepo byl určen jen druh uranu a draslík. Sklo D má asi šestinu uranu proti sklu C a jeho podíl U-235 se podle volby podkladu pohybuje od 0,3 do 0,9. Ochuzený uran nezávisle ověřený není a čáry posouvá i různá tloušťka skla.
 
-`uga.py analyze` u obou zatím odpovídá „nejde rozhodnout“; použijte `compare` se sklem známého stáří.
+`uga.py analyze` u všech tří zatím odpovídá „nejde rozhodnout“; použijte `compare` se sklem známého stáří.
 
 ## Proč je radium stopa
 

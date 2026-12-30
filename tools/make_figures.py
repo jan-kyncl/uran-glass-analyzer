@@ -61,6 +61,22 @@ def compare():
     head(fig, tr('One line tells the two glasses apart', 'Dvě skla rozliší jedna čára'), tr('Scaled to the same amount of uranium-238. The left part also differs because of glass thickness.', 'Přepočteno na stejné množství uranu 238. Levá část se liší i kvůli tloušťce skla.'))
     note(fig, tr(f'Measured 30 Dec 2026, background subtracted. Glass C {ct/60:.0f} min, glass B {gt/60:.0f} min. Ages stated by the owner.', f'Měřeno 30. 12. 2026, pozadí odečteno. Sklo C {ct/60:.0f} min, sklo B {gt/60:.0f} min. Stáří uvedl majitel.')); save(fig, 'compare')
 
+def results():
+    M = lambda n: uga.measurement(D / n); bg = (bc, bt); rad = uga.lines(e, rc, rt, bg); C = M('glass-c')
+    rows = [('glass-c', RAD, tr('C  19th century', 'C  19. století')), ('glass-d', RAD, tr('D  Bohemian, about 1900', 'D  české, kolem 1900')), ('glass-b', GLASS, tr('B  post-war', 'B  poválečné'))]
+    fig, (a, k) = plt.subplots(1, 2, figsize=(11, 4.9), sharey=True); fig.subplots_adjust(.215, .20, .97, .68, wspace=.12)
+    for i, (n, col, lab) in enumerate(rows):
+        yy = 2 - i; q = (1, 0) if n == 'glass-c' else uga.share(C, M(n), bg, rad); v = uga.lines(*M(n), bg)['K-40 1461']; v = (v[0] * 1000, v[1] * 1000)
+        for ax, (m, s), t in ((a, q, tr('reference', 'vzor') if n == 'glass-c' else f'{q[0]:.2f} ± {q[1]:.2f}'), (k, v, f'{v[0] + 0:.0f} ± {v[1]:.0f}'.replace('-0 ', '0 ').replace('-', '−'))):
+            ax.plot([m - s, m + s], [yy, yy], color=col, lw=3); ax.plot(m, yy, 'o', ms=11, color=col, mec='white', mew=2); ax.text(m, yy + .2, num(t), ha='center', size=11, bbox=dict(fc='white', ec='none', pad=1.5))
+    for v, t in ((.28, tr('depleted 0.28', 'ochuzený 0,28')), (1, tr('natural 1', 'přírodní 1'))): a.axvline(v, color=SUB, lw=1.5, ls=(0, (4, 2.7)), zorder=1); a.text(v, 2.72, t, ha='center', size=10.5, color=SUB)
+    k.axvline(0, color=SUB, lw=1.5, ls=(0, (4, 2.7)), zorder=1); a.set_xlim(0, 1.4); k.set_xlim(-10, 22); a.set_ylim(-.5, 2.65); a.set_yticks([2, 1, 0], [r[2] for r in rows], color=INK); a.tick_params(axis='y', length=0); k.tick_params(axis='y', length=0)
+    a.set_xticks([0, .5, 1], [num(x) for x in ('0', '0.5', '1')]); k.set_xticks([-10, 0, 10, 20], ['−10', '0', '10', '20'])
+    for ax in (a, k): ax.grid(axis='y', visible=False); ax.spines['left'].set_visible(False)
+    a.set_xlabel(tr('U-235 share relative to glass C', 'podíl U-235 vůči sklu C')); k.set_xlabel(tr('potassium, 1461 keV (pulses per 1000 s)', 'draslík, 1461 keV (pulzy za 1000 s)'))
+    head(fig, tr('U-235 separates old from post-war glass', 'U-235 odlišil stará skla od poválečného'), tr('Both old glasses have the U-235 of natural uranium. Potassium in the Bohemian one is only a hint.', 'Obě stará skla mají U-235 jako přírodní uran. Draslík u českého je zatím jen náznak.'))
+    note(fig, tr('Measured 30 Dec 2026, error bars 1 sigma, statistical only. Ages and origin stated by the owner.', 'Měřeno 30. 12. 2026, úsečky 1 sigma, jen statistická chyba. Stáří a původ uvedl majitel.')); save(fig, 'results')
+
 def ingrowth():
     y = 365.25; l = {k: np.log(2) / h for k, h in dict(th4=24.157 / y, th0=75584, ra=1600).items()}      # IAEA half-lives, years
     t = np.logspace(np.log10(1 / y), 6, 900); th4 = 1 - np.exp(-l['th4'] * t); th0 = -np.expm1(-l['th0'] * t)
@@ -131,4 +147,4 @@ def info():
     tx(.7, .62, tr('Sources: Suzuki et al. 2005, doi.org/10.3327/taesj2002.4.1; IAEA LiveChart', 'Zdroje: Suzuki a kol. 2005, doi.org/10.3327/taesj2002.4.1; IAEA LiveChart') + '  ·  github.com/jan-kyncl/uran-glass-analyzer', 10, color=SUB); save(fig, 'infographic')
 
 for L in (0, 1):
-    for f in (info, spectrum, compare, fingerprint, ingrowth, study, timing): f()
+    for f in (info, results, spectrum, compare, fingerprint, ingrowth, study, timing): f()
